@@ -73,12 +73,21 @@ test("只接受题型对应的合法答案", () => {
     assert.equal(parseAnswer(single, value), null);
   }
   assert.equal(parseAnswer(multiple, [2, 2]), null);
-  assert.deepEqual(parseAnswer(text, ["  正确  "]), ["正确"]);
+  assert.deepEqual(parseAnswer(text, ["  正确  "]), ["  正确  "]);
   assert.equal(parseAnswer(multiple, [1]), null);
-  assert.equal(parseAnswer(text, [" "]), null);
+  assert.deepEqual(parseAnswer(text, [" "]), [" "]);
+  assert.equal(parseAnswer(text, [""]), null);
   assert.equal(parseAnswer(text, ["答".repeat(4001)]), null);
   assert.equal(parseAnswer({ ...text, blanks: 2 }, ["一个"]), null);
-  assert.deepEqual(parseAnswer({ ...text, blanks: 2 }, [" 甲 ", "乙"]), ["甲", "乙"]);
+  assert.deepEqual(parseAnswer({ ...text, blanks: 2 }, [" 甲 ", "乙"]), [" 甲 ", "乙"]);
+});
+
+test("填空保留字符串答案中的空格、制表符与换行", () => {
+  const answers = ["  ok\n", "\t", "\n "];
+  const question = { kind: "text", blanks: answers.length };
+  const parsed = parseAnswer(question, answers);
+  assert.deepEqual(parsed, answers);
+  assert.deepEqual(parseAnswer(question, parsed), answers);
 });
 
 

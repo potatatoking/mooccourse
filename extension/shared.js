@@ -91,8 +91,8 @@
     if (!Array.isArray(answer)) return null;
     if (question.kind === "text") {
       if (answer.length !== question.blanks || answer.some(value =>
-        typeof value !== "string" || !value.trim() || value.length > maxAnswerLength)) return null;
-      return answer.map(value => value.trim());
+        typeof value !== "string" || !value.length || value.length > maxAnswerLength)) return null;
+      return [...answer];
     }
     if ((question.kind === "single" ? answer.length !== 1 : answer.length < 2) ||
         answer.some(index => !Number.isInteger(index) || index < 1 || index > question.options.length) ||

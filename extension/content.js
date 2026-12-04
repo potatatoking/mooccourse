@@ -407,6 +407,7 @@
     observeRoots();
     const list = all("video");
     const nextCatalog = [];
+    const previousVideos = new Map(videos);
     videos.clear();
     for (const video of list) {
       if (!visible(video)) continue;
@@ -422,6 +423,10 @@
       nextCatalog.push({ id: data.id, area: Math.round(rect.width * rect.height), revision: data.revision,
         ready: video.readyState > 0,
         label: clean(video.getAttribute("aria-label") || video.title).slice(0, 80) });
+    }
+    // A hidden or removed player still needs its original playback rate restored.
+    for (const [id, video] of previousVideos) {
+      if (!videos.has(id)) restoreRate(video);
     }
     const changed = JSON.stringify(nextCatalog) !== JSON.stringify(catalog);
     catalog = nextCatalog;

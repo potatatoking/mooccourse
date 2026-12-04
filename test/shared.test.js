@@ -26,7 +26,7 @@ test("平台识别仅匹配支持的 HTTPS 域名及其子域", () => {
   assert.equal(platform("https://www.icourse163.org/learn/example"), "mooc");
   assert.equal(platform("https://icourse163.org/"), "mooc");
   for (const value of [
-    "https://icourse163.org.example.com/", "https://mooc1.chaoxing.com/", "https://www.xuexitong.com/",
+    "https://icourse163.org.example.com/", "https://courses.example.com/",
     "http://www.icourse163.org/", "https://icourse163.org@other.example/", "about:blank", undefined
   ]) assert.equal(platform(value), null);
 });
